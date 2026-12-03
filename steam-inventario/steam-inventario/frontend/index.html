@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventário Steam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><div class="brand">STEAM<span> INVENTÁRIO</span></div><div class="online"><i></i> Perfil em demonstração</div></header>
+  <main class="container">
+    <section class="profile">
+      <div class="avatar">G</div>
+      <div class="profile-info"><p class="eyebrow">O MEU PERFIL</p><h1>Gamer Profile</h1><p class="muted">Nível 24 · Portugal · Inventário pessoal</p></div>
+      <div class="profile-badge">★ <span>Conta de jogador</span></div>
+    </section>
+    <section class="stats">
+      <div><span>ITENS NO INVENTÁRIO</span><strong id="totalItens">0</strong></div>
+      <div><span>VALOR ESTIMADO</span><strong id="valorTotal">0,00 €</strong></div>
+      <div><span>JOGOS / CATEGORIAS</span><strong id="totalJogos">0</strong></div>
+    </section>
+    <section class="toolbar">
+      <div><h2>Inventário</h2><p class="muted">Os teus itens num só lugar.</p></div>
+      <button id="abrirForm" class="primary">＋ Adicionar item</button>
+    </section>
+    <section class="filters">
+      <input id="pesquisa" type="search" placeholder="Pesquisar itens ou jogos...">
+      <select id="filtroTipo"><option value="">Todos os tipos</option><option>Skin</option><option>Jogo</option><option>Colecionável</option><option>Outro</option></select>
+      <select id="ordenar"><option value="nome">Nome (A-Z)</option><option value="preco-desc">Maior preço</option><option value="preco-asc">Menor preço</option></select>
+    </section>
+    <div id="mensagem" class="mensagem"></div>
+    <section id="inventario" class="grid"></section>
+    <p id="vazio" class="empty" hidden>Não foram encontrados itens. Adiciona o primeiro ao inventário!</p>
+    <footer><span id="estadoApi">A ligar ao servidor...</span><span>Projeto demonstrativo · Não é afiliado à Valve/Steam</span></footer>
+  </main>
+
+  <div id="modal" class="modal" hidden>
+    <form id="formItem" class="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">NOVO REGISTO</p><h2>Adicionar item</h2></div><button type="button" id="fecharForm" class="close">×</button></div>
+      <label>Nome do item<input name="nome" required maxlength="80" placeholder="Ex.: AK-47 | Slate"></label>
+      <label>Jogo / coleção<input name="jogo" placeholder="Ex.: Counter-Strike 2"></label>
+      <div class="two">
+        <label>Tipo<select name="tipo"><option>Skin</option><option>Jogo</option><option>Colecionável</option><option>Outro</option></select></label>
+        <label>Raridade<input name="raridade" placeholder="Ex.: Raro"></label>
+      </div>
+      <div class="two">
+        <label>Preço estimado (€)<input name="preco" type="number" min="0" step="0.01" value="0" required></label>
+        <label>Quantidade<input name="quantidade" type="number" min="1" step="1" value="1" required></label>
+      </div>
+      <label>URL da imagem (opcional)<input name="imagem" type="url" placeholder="https://..."></label>
+      <button class="primary full" type="submit">Guardar no inventário</button>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

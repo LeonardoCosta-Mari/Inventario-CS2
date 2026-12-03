@@ -1,0 +1,12 @@
+{
+  "name": "inventario-steam-demo",
+  "version": "1.0.0",
+  "description": "Inventário inspirado no perfil Steam",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
